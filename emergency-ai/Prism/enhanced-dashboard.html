@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart City Emergency Command - AI Powered</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Impact Banner -->
+    <div class="impact-banner">
+        <div class="impact-stat">
+            <span class="impact-value">50%</span>
+            <span class="impact-label">Faster Response</span>
+        </div>
+        <div class="impact-stat">
+            <span class="impact-value">1000+</span>
+            <span class="impact-label">Lives Saved/Year</span>
+        </div>
+        <div class="impact-stat">
+            <span class="impact-value">₹50Cr</span>
+            <span class="impact-label">Cost Savings</span>
+        </div>
+    </div>
+
+    <!-- Entry Screen -->
+    <div id="entryScreen" class="entry-screen">
+        <div class="entry-top"></div>
+        <div class="entry-bottom"></div>
+        
+        <div class="entry-content">
+            <div class="entry-logo">
+                <svg width="80" height="80" viewBox="0 0 60 60" fill="none">
+                    <circle cx="30" cy="30" r="28" stroke="#1E40AF" stroke-width="2"/>
+                    <path d="M30 15L35 25H25L30 15Z" fill="#1E40AF"/>
+                    <circle cx="30" cy="35" r="8" fill="#1E40AF"/>
+                </svg>
+            </div>
+            <h1 class="entry-title">AI-POWERED EMERGENCY COMMAND</h1>
+            <p class="entry-subtitle">Smart City Response System</p>
+            <div class="entry-tagline">Saving Lives Through Intelligent Coordination</div>
+            <div class="entry-status" id="entryStatus">INITIALIZING AI SYSTEMS...</div>
+            <div class="boot-messages" id="bootMessages"></div>
+            <div class="tech-badges">
+                <span class="tech-badge">AI/ML</span>
+                <span class="tech-badge">Real-Time Analytics</span>
+                <span class="tech-badge">Multilingual NLP</span>
+                <span class="tech-badge">Predictive Intelligence</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="main-dashboard">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-left">
+                <div class="logo-small">
+                    <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2"/>
+                        <path d="M30 15L35 25H25L30 15Z" fill="white"/>
+                        <circle cx="30" cy="35" r="8" fill="white"/>
+                    </svg>
+                </div>
+                <div class="system-info">
+                    <span class="system-name">AI EMERGENCY COMMAND</span>
+                    <div class="status-badges">
+                        <span class="status-badge online">AI ACTIVE</span>
+                        <span class="status-badge ai">MULTILINGUAL NLP</span>
+                        <span class="status-badge ai">PREDICTIVE MODE</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="top-metrics">
+                <div class="metric">
+                    <span class="metric-value" id="activeIncidents">12</span>
+                    <span class="metric-label">Active Incidents</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value" id="responseTime">4.2m</span>
+                    <span class="metric-label">Avg Response</span>
+                    <span class="metric-improvement">↓ 50%</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">8</span>
+                    <span class="metric-label">Units Deployed</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value" id="livesSaved">1,247</span>
+                    <span class="metric-label">Lives Saved (YTD)</span>
+                </div>
+            </div>
+            
+            <div class="top-controls">
+                <button class="btn-insights" id="insightsBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M2 14h12M8 2v10M4 6v6M12 4v8" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    AI Insights
+                </button>
+                <button class="btn-mode" id="modeToggle">
+                    <span class="mode-dot"></span>
+                    <span id="modeText">LIVE MODE</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left: Incident Feed -->
+            <aside class="incident-feed">
+                <div class="panel-header">
+                    <h2>🚨 Live Incident Stream</h2>
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="critical">Critical</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                    </div>
+                </div>
+                <div class="ai-summary">
+                    <div class="ai-icon">🤖</div>
+                    <div class="ai-text">
+                        <strong>AI Analysis:</strong> High incident probability in Anna Nagar (85%) during evening rush hour
+                    </div>
+                </div>
+                <div class="incident-list" id="incidentList"></div>
+            </aside>
+
+            <!-- Center: Dynamic Content -->
+            <main class="center-panel">
+                <div class="panel-header">
+                    <h2 id="centerTitle">📊 Real-Time Analytics</h2>
+                </div>
+                <div class="center-content" id="centerContent">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <h3>Response Time Trend</h3>
+                            <canvas id="responseChart"></canvas>
+                            <div class="chart-insight">
+                                <span class="insight-icon">✓</span>
+                                <span>50% improvement vs last month</span>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>AI Prediction Accuracy</h3>
+                            <div class="accuracy-display">
+                                <div class="accuracy-circle">
+                                    <span class="accuracy-value">94%</span>
+                                </div>
+                                <div class="accuracy-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-label">Incidents Predicted</span>
+                                        <span class="stat-value">847</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-label">False Positives</span>
+                                        <span class="stat-value">51</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analytics-card">
+                            <h3>Incident Distribution</h3>
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right: Intelligence -->
+            <aside class="intelligence-panel">
+                <div class="panel-header">
+                    <h2>🧠 AI Intelligence</h2>
+                </div>
+                <div class="intel-content" id="intelContent">
+                    <div class="no-selection">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="#CBD5E1" stroke-width="2"/>
+                            <path d="M24 16v16M16 24h16" stroke="#CBD5E1" stroke-width="2"/>
+                        </svg>
+                        <p>Select an incident to view AI analysis</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Full-Screen Map Modal -->
+    <div id="mapModal" class="map-modal">
+        <div class="map-header">
+            <button class="btn-back" id="closeMap">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Back to Dashboard
+            </button>
+            <h2 id="mapTitle">📍 Incident Location</h2>
+            <div class="map-status" id="mapStatus"></div>
+        </div>
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-overlay">
+                <div class="unit-card">
+                    <h3>🚑 Unit Status</h3>
+                    <div id="unitInfo"></div>
+                </div>
+                <div class="ai-routing-card">
+                    <h3>🤖 AI Route Optimization</h3>
+                    <div class="routing-info">
+                        <div class="route-comparison">
+                            <div class="route-option">
+                                <span class="route-label">Standard Route</span>
+                                <span class="route-time old">8.5 min</span>
+                            </div>
+                            <div class="route-option selected">
+                                <span class="route-label">AI Optimized</span>
+                                <span class="route-time new">4.2 min</span>
+                            </div>
+                        </div>
+                        <div class="savings">
+                            <span class="savings-icon">⚡</span>
+                            <span>4.3 minutes saved</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights Modal -->
+    <div id="insightsModal" class="insights-modal">
+        <div class="insights-header">
+            <h2>🤖 AI-Powered Strategic Insights</h2>
+            <button class="btn-close" id="closeInsights">×</button>
+        </div>
+        <div class="insights-content">
+            <div class="insights-grid">
+                <div class="insight-card featured">
+                    <h3>🎯 Predictive Hotspot Analysis</h3>
+                    <canvas id="hotspotChart"></canvas>
+                    <div class="prediction-list">
+                        <div class="prediction-item high">
+                            <span class="prediction-location">Anna Nagar Junction</span>
+                            <span class="prediction-prob">85%</span>
+                            <span class="prediction-time">17:00-19:00</span>
+                        </div>
+                        <div class="prediction-item medium">
+                            <span class="prediction-location">T. Nagar Commercial</span>
+                            <span class="prediction-prob">67%</span>
+                            <span class="prediction-time">18:00-20:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <h3>📈 Impact Metrics</h3>
+                    <div class="impact-metrics">
+                        <div class="impact-item">
+                            <div class="impact-icon success">↓</div>
+                            <div class="impact-details">
+                                <span class="impact-title">Response Time</span>
+                                <span class="impact-change">-50% (4.3 min saved)</span>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-icon success">↑</div>
+                            <div class="impact-details">
+                                <span class="impact-title">Lives Saved</span>
+                                <span class="impact-change">+1,247 this year</span>
+                            </div>
+                        </div>
+                        <div class="impact-item">
+                            <div class="impact-icon success">↓</div>
+                            <div class="impact-details">
+                                <span class="impact-title">Cost Savings</span>
+                                <span class="impact-change">₹50 Cr annually</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <h3>🌐 Scalability Proof</h3>
+                    <div class="scalability-stats">
+                        <div class="scale-stat">
+                            <span class="scale-value">10,000+</span>
+                            <span class="scale-label">Concurrent Incidents</span>
+                        </div>
+                        <div class="scale-stat">
+                            <span class="scale-value">&lt;100ms</span>
+                            <span class="scale-label">Response Time</span>
+                        </div>
+                        <div class="scale-stat">
+                            <span class="scale-value">99.9%</span>
+                            <span class="scale-label">Uptime</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="enhanced-dashboard.js"></script>
+</body>
+</html>

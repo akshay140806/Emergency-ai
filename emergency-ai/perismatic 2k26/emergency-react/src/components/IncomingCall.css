@@ -1,0 +1,26 @@
+.call-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, #EEF2FF 0%, #DBEAFE 100%); z-index: 500; display: flex; align-items: center; justify-content: center; animation: fadeUp 0.3s var(--ease); }
+
+.call-screen { width: 100%; padding: 40px 32px; display: flex; flex-direction: column; align-items: center; gap: 32px; }
+
+.call-top { display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+
+.call-label { font-size: 10px; font-weight: 800; letter-spacing: 0.2em; color: var(--blue); animation: blink 1.5s infinite; }
+
+.call-avatar { position: relative; width: 100px; height: 100px; border-radius: 50%; background: white; border: 2px solid #BFDBFE; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 32px rgba(26,86,219,0.2); }
+
+.call-ring { position: absolute; border-radius: 50%; border: 2px solid rgba(26,86,219,0.3); animation: pulse-ring 2s ease-out infinite; }
+.call-ring.r1 { width: 130px; height: 130px; }
+.call-ring.r2 { width: 160px; height: 160px; animation-delay: 0.6s; }
+
+.call-name { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
+.call-msg { font-size: 14px; color: var(--text2); line-height: 1.5; max-width: 280px; font-style: italic; }
+
+.call-actions { display: flex; gap: 60px; align-items: center; }
+.call-action-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+.call-decline, .call-accept { width: 72px; height: 72px; border-radius: 50%; border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.15s, opacity 0.15s; box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.call-decline { background: #DC2626; }
+.call-accept { background: #059669; }
+.call-decline:active, .call-accept:active { transform: scale(0.92); opacity: 0.85; }
+
+.call-action-label { font-size: 12px; font-weight: 600; color: var(--text2); letter-spacing: 0.05em; }

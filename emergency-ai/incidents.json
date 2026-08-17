@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-04-10T15:48:42.693923",
+  "total_incidents": 2,
+  "incidents": [
+    {
+      "incident_id": "20260410154842",
+      "timestamp": "2026-04-10 15:48:42",
+      "incident_type": "MEDICAL",
+      "location": "Anna Nagar",
+      "affected_count": 2,
+      "severity_score": 80,
+      "priority": "CRITICAL",
+      "keywords": [
+        "crash",
+        "accident",
+        "injured"
+      ],
+      "source_count": 3,
+      "sources": [
+        "text",
+        "voice",
+        "text"
+      ]
+    },
+    {
+      "incident_id": "20260410154842",
+      "timestamp": "2026-04-10 15:48:42",
+      "incident_type": "FIRE",
+      "location": "T Nagar",
+      "affected_count": 0,
+      "severity_score": 80,
+      "priority": "CRITICAL",
+      "keywords": [
+        "smoke",
+        "fire"
+      ],
+      "source_count": 2,
+      "sources": [
+        "text",
+        "voice"
+      ]
+    }
+  ]
+}

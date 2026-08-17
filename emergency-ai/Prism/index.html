@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Emergency Response System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Entry Screen -->
+    <div id="entryScreen" class="entry-screen">
+        <div class="entry-left"></div>
+        <div class="entry-right"></div>
+        <div class="entry-glow"></div>
+        
+        <div class="entry-content">
+            <div class="entry-logo">
+                <div class="logo-hexagon"></div>
+            </div>
+            <h1 class="entry-title">EMERGENCY COMMAND SYSTEM</h1>
+            <div class="entry-subtitle">CHENNAI METROPOLITAN REGION</div>
+            <div class="entry-status" id="entryStatus">INITIALIZING...</div>
+            <div class="boot-sequence" id="bootSequence"></div>
+        </div>
+    </div>
+    <!-- Main Dashboard (hidden initially) -->
+    <div id="mainDashboard" class="main-dashboard">
+    <!-- Top Command Bar -->
+    <header class="command-bar">
+        <div class="system-status">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <span>EMERGENCY COMMAND</span>
+            </div>
+            <div class="status-indicators">
+                <div class="indicator active">
+                    <span class="dot"></span>
+                    <span>SYSTEM ONLINE</span>
+                </div>
+                <div class="indicator active">
+                    <span class="dot"></span>
+                    <span>AI MULTILINGUAL</span>
+                </div>
+                <div class="indicator active">
+                    <span class="dot"></span>
+                    <span>CHENNAI GRID</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="metrics-bar">
+            <div class="metric">
+                <span class="metric-value">12</span>
+                <span class="metric-label">ACTIVE INCIDENTS</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value">4.2m</span>
+                <span class="metric-label">AVG RESPONSE</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value">8</span>
+                <span class="metric-label">DEPLOYED UNITS</span>
+            </div>
+            <div class="metric">
+                <span class="metric-value">94%</span>
+                <span class="metric-label">CLEARANCE EFF</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="call-sim-btn" id="callSimBtn" style="display: none;">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M3 2h3l1 4-2 1c1 2 3 4 5 5l1-2 4 1v3c-8 0-12-4-12-12z" fill="currentColor"/>
+                </svg>
+                <span>SIMULATE CALL</span>
+            </button>
+            <button class="insights-btn" id="insightsBtn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <path d="M2 14h12M8 2v10M4 6v6M12 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>STRATEGIC INSIGHTS</span>
+            </button>
+            <button class="mode-toggle" id="modeToggle">
+                <span class="mode-indicator"></span>
+                <span id="modeText">LIVE MODE</span>
+            </button>
+            <div class="time">
+                <span id="currentTime">14:23:45</span>
+                <span class="date">FRI, APR 10 2026</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Left Panel: Incident Feed -->
+        <aside class="incident-feed">
+            <div class="panel-header">
+                <h2>INCIDENT COMMAND FEED</h2>
+                <div class="filter-controls">
+                    <button class="filter-btn active" data-filter="all">ALL</button>
+                    <button class="filter-btn" data-filter="critical">CRITICAL</button>
+                    <button class="filter-btn" data-filter="active">ACTIVE</button>
+                    <button class="filter-btn" data-filter="resolved">RESOLVED</button>
+                </div>
+            </div>
+            
+            <div class="incident-list" id="incidentList">
+                <!-- Incidents will be populated here -->
+            </div>
+        </aside>
+
+        <!-- Center: Geospatial Map -->
+        <section class="map-container">
+            <div class="map-overlay">
+                <div class="grid-overlay"></div>
+                <canvas id="mapCanvas"></canvas>
+                
+                <!-- Map Controls -->
+                <div class="map-controls">
+                    <button class="map-btn">TRAFFIC</button>
+                    <button class="map-btn active">INCIDENTS</button>
+                    <button class="map-btn">ROUTES</button>
+                    <button class="map-btn">SIGNALS</button>
+                </div>
+
+                <!-- Alert Banner -->
+                <div class="alert-banner" id="alertBanner" style="display: none;">
+                    <div class="alert-icon"></div>
+                    <div class="alert-content">
+                        <span class="alert-title">CRITICAL ALERT</span>
+                        <span class="alert-message"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel: Intelligence -->
+        <aside class="intelligence-panel">
+            <div class="panel-header">
+                <h2>INCIDENT INTELLIGENCE</h2>
+                <div class="intel-tabs">
+                    <button class="intel-tab active" data-tab="fusion">FUSION</button>
+                    <button class="intel-tab" data-tab="media">MEDIA</button>
+                    <button class="intel-tab" data-tab="analysis">ANALYSIS</button>
+                </div>
+            </div>
+            
+            <div class="intel-content" id="intelContent">
+                <div class="no-selection">
+                    <div class="no-selection-icon"></div>
+                    <p>SELECT INCIDENT TO VIEW DETAILS</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Bottom Panel: Traffic Control -->
+        <section class="traffic-control">
+            <div class="control-section route-optimization">
+                <h3>ROUTE OPTIMIZATION</h3>
+                <div class="route-display" id="routeDisplay">
+                    <div class="route-placeholder">NO ACTIVE ROUTE</div>
+                </div>
+            </div>
+
+            <div class="control-section signal-control">
+                <h3>DYNAMIC SIGNAL CONTROL</h3>
+                <div class="signal-timeline" id="signalTimeline">
+                    <!-- Signal nodes will be populated here -->
+                </div>
+            </div>
+
+            <div class="control-section ambulance-tracking">
+                <h3>UNIT TRACKING</h3>
+                <div class="unit-list" id="unitList">
+                    <!-- Units will be populated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+
+    <!-- Full-Screen Incident View -->
+    <div id="incidentView" class="incident-view">
+        <div class="incident-view-header">
+            <button class="back-btn" id="backToMain">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span>BACK TO COMMAND</span>
+            </button>
+            <div class="incident-view-title" id="incidentViewTitle">INCIDENT DETAILS</div>
+            <div class="incident-view-status" id="incidentViewStatus">
+                <span class="status-badge">ACTIVE</span>
+            </div>
+        </div>
+        
+        <div class="incident-view-content">
+            <!-- Large Map -->
+            <div class="incident-map-large">
+                <canvas id="incidentMapCanvas"></canvas>
+                <div class="map-overlay-info">
+                    <div class="unit-status-card">
+                        <h3>UNIT STATUS</h3>
+                        <div id="unitStatusContent"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Evidence Panel -->
+            <div class="evidence-panel">
+                <h3>INCIDENT EVIDENCE</h3>
+                <div class="evidence-content" id="evidenceContent">
+                    <!-- Evidence items will be populated here -->
+                </div>
+                
+                <!-- Call Simulation -->
+                <div class="call-simulation" id="callSimulation" style="display: none;">
+                    <div class="call-header">
+                        <div class="call-icon">📞</div>
+                        <div class="call-info">
+                            <span class="call-label">INCOMING VOICE CALL</span>
+                            <span class="call-number">+91 98765 43210</span>
+                        </div>
+                        <div class="call-duration" id="callDuration">00:00</div>
+                    </div>
+                    <div class="call-transcript" id="callTranscript">
+                        <!-- Transcript will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strategic Insights Overlay -->
+    <div id="insightsOverlay" class="insights-overlay">
+        <div class="insights-panel">
+            <div class="insights-header">
+                <h2>STRATEGIC INSIGHTS & ANALYTICS</h2>
+                <button class="close-btn" id="closeInsights">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="insights-content">
+                <div class="insights-grid">
+                    <!-- Historical Data -->
+                    <div class="insight-card">
+                        <h3>HISTORICAL INCIDENT ANALYSIS</h3>
+                        <div class="chart-container">
+                            <canvas id="historicalChart"></canvas>
+                        </div>
+                        <div class="insight-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">TOTAL INCIDENTS (30D)</span>
+                                <span class="stat-value">1,247</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">AVG RESPONSE TIME</span>
+                                <span class="stat-value">4.2 MIN</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Critical Zones Heatmap -->
+                    <div class="insight-card">
+                        <h3>HIGH-RISK ZONES</h3>
+                        <div class="zone-list">
+                            <div class="zone-item critical">
+                                <div class="zone-info">
+                                    <span class="zone-name">Anna Nagar Junction</span>
+                                    <span class="zone-type">Traffic Accidents</span>
+                                </div>
+                                <span class="zone-risk">HIGH</span>
+                            </div>
+                            <div class="zone-item warning">
+                                <div class="zone-info">
+                                    <span class="zone-name">T. Nagar Commercial</span>
+                                    <span class="zone-type">Fire Risk</span>
+                                </div>
+                                <span class="zone-risk">MEDIUM</span>
+                            </div>
+                            <div class="zone-item warning">
+                                <div class="zone-info">
+                                    <span class="zone-name">Adyar Medical District</span>
+                                    <span class="zone-type">Medical Emergency</span>
+                                </div>
+                                <span class="zone-risk">MEDIUM</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Predictive Analytics -->
+                    <div class="insight-card">
+                        <h3>PREDICTIVE ANALYTICS</h3>
+                        <div class="prediction-list">
+                            <div class="prediction-item">
+                                <div class="prediction-header">
+                                    <span class="prediction-title">Evening Rush Hour</span>
+                                    <span class="prediction-time">17:00 - 19:00</span>
+                                </div>
+                                <div class="prediction-bar">
+                                    <div class="prediction-fill" style="width: 85%"></div>
+                                </div>
+                                <span class="prediction-label">85% Incident Probability</span>
+                            </div>
+                            <div class="prediction-item">
+                                <div class="prediction-header">
+                                    <span class="prediction-title">Weekend Traffic</span>
+                                    <span class="prediction-time">SAT-SUN</span>
+                                </div>
+                                <div class="prediction-bar">
+                                    <div class="prediction-fill" style="width: 62%"></div>
+                                </div>
+                                <span class="prediction-label">62% Incident Probability</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trend Analysis -->
+                    <div class="insight-card">
+                        <h3>INCIDENT TRENDS</h3>
+                        <div class="trend-chart">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                        <div class="trend-summary">
+                            <div class="trend-item">
+                                <span class="trend-icon">↑</span>
+                                <span class="trend-text">Traffic accidents +12% this month</span>
+                            </div>
+                            <div class="trend-item">
+                                <span class="trend-icon">↓</span>
+                                <span class="trend-text">Medical emergencies -8% this month</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# React build output (generated, not needed in source)
+emergency-ai/perismatic 2k26/emergency-react/dist/
+
+# Environment variables
+.env
+.env.local
+.env.production
+*.env
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+logs/
+
+# Database files
+*.db
+*.sqlite
+
+# Large model files (optional - comment out if you want to include them)
+# *.pkl
+
+# Temporary files
+*.tmp
+*.temp
+
+# Status/output text files (generated)
+SYSTEM_STATUS.txt
+LOCATION_AND_USER_DATA_FIXED.txt
+
+# Docker
+.docker/

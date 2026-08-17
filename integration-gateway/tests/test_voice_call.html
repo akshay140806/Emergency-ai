@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice AI Call Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        h2 {
+            color: #666;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        button.danger {
+            background: #dc2626;
+        }
+        button.danger:hover {
+            background: #b91c1c;
+        }
+        .result {
+            background: #f0f9ff;
+            border: 1px solid #3b82f6;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .error {
+            background: #fef2f2;
+            border-color: #dc2626;
+            color: #dc2626;
+        }
+        .success {
+            background: #f0fdf4;
+            border-color: #16a34a;
+            color: #16a34a;
+        }
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.online {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        .status.offline {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎤 Voice AI Call - System Test</h1>
+    
+    <!-- Service Status -->
+    <div class="test-section">
+        <h2>1. Service Status Check</h2>
+        <button onclick="checkServices()">Check All Services</button>
+        <div id="service-status"></div>
+    </div>
+
+    <!-- Speech Recognition Test -->
+    <div class="test-section">
+        <h2>2. Speech Recognition Test</h2>
+        <button onclick="testSpeechRecognition()">Test Microphone</button>
+        <button class="danger" onclick="stopSpeechRecognition()">Stop</button>
+        <div id="speech-result"></div>
+    </div>
+
+    <!-- Text-to-Speech Test -->
+    <div class="test-section">
+        <h2>3. Text-to-Speech Test</h2>
+        <button onclick="testTextToSpeech('english')">Test English</button>
+        <button onclick="testTextToSpeech('tamil')">Test Tamil</button>
+        <div id="tts-result"></div>
+    </div>
+
+    <!-- Voice AI Handler Test -->
+    <div class="test-section">
+        <h2>4. Voice AI Handler Test</h2>
+        <button onclick="testVoiceAIStart()">Test Start Call</button>
+        <button onclick="testVoiceAIProcess()">Test Process Voice</button>
+        <div id="voice-ai-result"></div>
+    </div>
+
+    <!-- ML Classification Test -->
+    <div class="test-section">
+        <h2>5. ML Classification Test</h2>
+        <button onclick="testMLClassification('fire')">Test Fire</button>
+        <button onclick="testMLClassification('medical')">Test Medical</button>
+        <button onclick="testMLClassification('police')">Test Police</button>
+        <div id="ml-result"></div>
+    </div>
+
+    <!-- Browser Compatibility -->
+    <div class="test-section">
+        <h2>6. Browser Compatibility</h2>
+        <div id="browser-info"></div>
+    </div>
+
+    <script>
+        let recognition = null;
+
+        // Check all services
+        async function checkServices() {
+            const services = [
+                { name: 'Voice AI Handler', url: 'http://localhost:5008/health' },
+                { name: 'ML Backend', url: 'http://localhost:5001/health' },
+                { name: 'Gateway', url: 'http://localhost:5000/health' },
+                { name: 'Mobile App', url: 'http://localhost:8002' }
+            ];
+
+            let html = '<div style="margin-top: 15px;">';
+            
+            for (const service of services) {
+                try {
+                    const response = await fetch(service.url);
+                    const status = response.ok ? 'online' : 'offline';
+                    html += `<div>${service.name}: <span class="status ${status}">${status.toUpperCase()}</span></div>`;
+                } catch (error) {
+                    html += `<div>${service.name}: <span class="status offline">OFFLINE</span></div>`;
+                }
+            }
+            
+            html += '</div>';
+            document.getElementById('service-status').innerHTML = html;
+        }
+
+        // Test speech recognition
+        function testSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (!SpeechRecognition) {
+                document.getElementById('speech-result').innerHTML = 
+                    '<div class="result error">Speech recognition not supported in this browser. Use Chrome.</div>';
+                return;
+            }
+
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-IN';
+            recognition.continuous = true;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                document.getElementById('speech-result').innerHTML = 
+                    '<div class="result">🎤 Listening... Speak now!</div>';
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = Array.from(event.results)
+                    .map(result => result[0].transcript)
+                    .join('');
+                document.getElementById('speech-result').innerHTML = 
+                    `<div class="result success">Transcript: ${transcript}</div>`;
+            };
+
+            recognition.onerror = (event) => {
+                document.getElementById('speech-result').innerHTML = 
+                    `<div class="result error">Error: ${event.error}</div>`;
+            };
+
+            recognition.start();
+        }
+
+        function stopSpeechRecognition() {
+            if (recognition) {
+                recognition.stop();
+                recognition = null;
+            }
+        }
+
+        // Test text-to-speech
+        function testTextToSpeech(language) {
+            const texts = {
+                english: 'Hello, this is a test of the text to speech system.',
+                tamil: 'வணக்கம், இது குரல் சோதனை.'
+            };
+
+            const utterance = new SpeechSynthesisUtterance(texts[language]);
+            utterance.lang = language === 'tamil' ? 'ta-IN' : 'en-IN';
+            utterance.rate = 0.9;
+
+            utterance.onstart = () => {
+                document.getElementById('tts-result').innerHTML = 
+                    '<div class="result">🔊 Speaking...</div>';
+            };
+
+            utterance.onend = () => {
+                document.getElementById('tts-result').innerHTML = 
+                    '<div class="result success">✓ Text-to-speech working!</div>';
+            };
+
+            utterance.onerror = (event) => {
+                document.getElementById('tts-result').innerHTML = 
+                    `<div class="result error">Error: ${event.error}</div>`;
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // Test Voice AI Handler
+        async function testVoiceAIStart() {
+            try {
+                const response = await fetch('http://localhost:5008/api/voice/call/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        user_id: 'test_user',
+                        phone: '+919840126324'
+                    })
+                });
+
+                const data = await response.json();
+                document.getElementById('voice-ai-result').innerHTML = 
+                    `<div class="result success">✓ Call started!\nSession ID: ${data.session_id}\nGreeting: ${data.greeting.english}</div>`;
+            } catch (error) {
+                document.getElementById('voice-ai-result').innerHTML = 
+                    `<div class="result error">Error: ${error.message}</div>`;
+            }
+        }
+
+        async function testVoiceAIProcess() {
+            try {
+                const response = await fetch('http://localhost:5008/api/voice/call/process', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        session_id: 'test_session',
+                        text: 'fire emergency in anna nagar',
+                        user_id: 'test_user',
+                        language: 'english'
+                    })
+                });
+
+                const data = await response.json();
+                document.getElementById('voice-ai-result').innerHTML = 
+                    `<div class="result success">✓ Voice processed!\nType: ${data.classification.type}\nConfidence: ${Math.round(data.classification.confidence * 100)}%\nResponse: ${data.ai_response}</div>`;
+            } catch (error) {
+                document.getElementById('voice-ai-result').innerHTML = 
+                    `<div class="result error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Test ML Classification
+        async function testMLClassification(type) {
+            const texts = {
+                fire: 'fire emergency in anna nagar building',
+                medical: 'heart attack need ambulance urgently',
+                police: 'someone following me need police help'
+            };
+
+            try {
+                const response = await fetch('http://localhost:5001/api/classify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: texts[type],
+                        language: 'english'
+                    })
+                });
+
+                const data = await response.json();
+                document.getElementById('ml-result').innerHTML = 
+                    `<div class="result success">✓ ML Classification:\nType: ${data.incident_type}\nConfidence: ${Math.round(data.confidence * 100)}%\nSeverity: ${data.severity_score}/100</div>`;
+            } catch (error) {
+                document.getElementById('ml-result').innerHTML = 
+                    `<div class="result error">Error: ${error.message}</div>`;
+            }
+        }
+
+        // Check browser compatibility
+        function checkBrowserCompatibility() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            const SpeechSynthesis = window.speechSynthesis;
+
+            let html = '<div style="margin-top: 10px;">';
+            html += `<div>Browser: ${navigator.userAgent.split(' ').pop()}</div>`;
+            html += `<div>Speech Recognition: ${SpeechRecognition ? '✅ Supported' : '❌ Not Supported'}</div>`;
+            html += `<div>Text-to-Speech: ${SpeechSynthesis ? '✅ Supported' : '❌ Not Supported'}</div>`;
+            html += `<div>Microphone API: ${navigator.mediaDevices ? '✅ Supported' : '❌ Not Supported'}</div>`;
+            html += '</div>';
+
+            document.getElementById('browser-info').innerHTML = html;
+        }
+
+        // Run browser check on load
+        window.onload = () => {
+            checkBrowserCompatibility();
+            checkServices();
+        };
+    </script>
+</body>
+</html>

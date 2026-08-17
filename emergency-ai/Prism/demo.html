@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Command System - Demo</title>
+    <link rel="stylesheet" href="dashboard.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Entry Screen -->
+    <div id="entryScreen" class="entry-screen">
+        <div class="entry-top"></div>
+        <div class="entry-bottom"></div>
+        
+        <div class="entry-content">
+            <div class="entry-logo">
+                <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                    <circle cx="30" cy="30" r="28" stroke="#1E40AF" stroke-width="2"/>
+                    <path d="M30 15L35 25H25L30 15Z" fill="#1E40AF"/>
+                    <circle cx="30" cy="35" r="8" fill="#1E40AF"/>
+                </svg>
+            </div>
+            <h1 class="entry-title">EMERGENCY COMMAND SYSTEM</h1>
+            <p class="entry-subtitle">Chennai Metropolitan Region</p>
+            <div class="entry-status" id="entryStatus">INITIALIZING...</div>
+            <div class="boot-messages" id="bootMessages"></div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="mainDashboard" class="main-dashboard">
+        <!-- Top Bar with BLUE GRADIENT -->
+        <header class="top-bar">
+            <div class="top-left">
+                <div class="logo-small">
+                    <svg width="32" height="32" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2"/>
+                        <path d="M30 15L35 25H25L30 15Z" fill="white"/>
+                        <circle cx="30" cy="35" r="8" fill="white"/>
+                    </svg>
+                </div>
+                <div class="system-info">
+                    <span class="system-name">EMERGENCY COMMAND</span>
+                    <div class="status-badges">
+                        <span class="status-badge online">SYSTEM ONLINE</span>
+                        <span class="status-badge ai">AI MULTILINGUAL ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="top-metrics">
+                <div class="metric">
+                    <span class="metric-value" id="activeIncidents">12</span>
+                    <span class="metric-label">Active Incidents</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">4.2m</span>
+                    <span class="metric-label">Avg Response</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-value">8</span>
+                    <span class="metric-label">Units Deployed</span>
+                </div>
+            </div>
+            
+            <div class="top-controls">
+                <button class="btn-insights" id="insightsBtn">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                        <path d="M2 14h12M8 2v10M4 6v6M12 4v8" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                    Strategic Insights
+                </button>
+                <button class="btn-mode" id="modeToggle">
+                    <span class="mode-dot"></span>
+                    <span id="modeText">LIVE MODE</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Grid -->
+        <div class="content-grid">
+            <!-- Left: Incident Feed -->
+            <aside class="incident-feed">
+                <div class="panel-header">
+                    <h2>Incident Feed</h2>
+                    <div class="filter-group">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="critical">Critical</button>
+                        <button class="filter-btn" data-filter="active">Active</button>
+                    </div>
+                </div>
+                <div class="incident-list" id="incidentList"></div>
+            </aside>
+
+            <!-- Center: Call Simulator -->
+            <main class="center-panel">
+                <div class="panel-header">
+                    <h2 id="centerTitle">Emergency Call Simulator</h2>
+                </div>
+                <div class="center-content" id="centerContent">
+                    <!-- Call Simulator Interface -->
+                    <div class="call-simulator">
+                        <div class="call-status" id="callStatus">
+                            <div class="status-indicator idle">
+                                <div class="pulse-ring"></div>
+                                <div class="pulse-dot"></div>
+                            </div>
+                            <span class="status-text">Ready to receive emergency inputs</span>
+                        </div>
+                        
+                        <!-- Simulation Control Buttons -->
+                        <div class="simulation-controls">
+                            <button class="btn-simulate" id="simulateCallBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Single Call
+                            </button>
+                            
+                            <button class="btn-simulate" id="simulateFusionBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75M9 11a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Multi-Source Fusion
+                            </button>
+                            
+                            <button class="btn-simulate mass-emergency" id="simulateMassBtn">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Mass Emergency
+                            </button>
+                            
+                            <button class="btn-control stop" id="stopSimBtn" style="display: none;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <rect x="6" y="6" width="12" height="12" stroke="currentColor" stroke-width="2" fill="currentColor"/>
+                                </svg>
+                                Stop
+                            </button>
+                            
+                            <button class="btn-control reset" id="resetSimBtn" style="display: none;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M1 4v6h6M23 20v-6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Reset
+                            </button>
+                        </div>
+                        
+                        <div class="call-interface" id="callInterface" style="display: none;">
+                            <div class="call-header">
+                                <div class="caller-info">
+                                    <div class="caller-avatar" id="callerAvatar">📞</div>
+                                    <div>
+                                        <div class="caller-name" id="callerName">Emergency Caller</div>
+                                        <div class="caller-number" id="callerNumber">+91 98765 43210</div>
+                                    </div>
+                                </div>
+                                <div class="call-timer" id="callTimer">00:00</div>
+                            </div>
+                            
+                            <div class="call-transcript" id="callTranscript">
+                                <div class="transcript-header" id="transcriptHeader">Live Transcript</div>
+                                <div class="transcript-messages" id="transcriptMessages"></div>
+                            </div>
+                            
+                            <!-- Fusion Panel for Multi-Source -->
+                            <div class="fusion-panel" id="fusionPanel" style="display: none;">
+                                <div class="fusion-header">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="#1E40AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="#1E40AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    AI Fusion Engine - Analyzing Multiple Inputs
+                                </div>
+                                <div class="fusion-sources" id="fusionSources"></div>
+                                <div class="fusion-result" id="fusionResult" style="display: none;">
+                                    <div class="fusion-result-header">✓ Fused Analysis Complete</div>
+                                    <div id="fusionResultContent"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="ai-response-panel" id="aiResponsePanel" style="display: none;">
+                                <div class="ai-header">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                        <circle cx="12" cy="12" r="10" stroke="#1E40AF" stroke-width="2"/>
+                                        <path d="M12 6v6l4 2" stroke="#1E40AF" stroke-width="2"/>
+                                    </svg>
+                                    AI Command Center Response
+                                </div>
+                                <div class="ai-analysis" id="aiAnalysis"></div>
+                                <div class="dispatch-action" id="dispatchAction"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="green-corridor-status" id="greenCorridorStatus" style="display: none;">
+                            <div class="corridor-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="#10B981" stroke-width="2"/>
+                                    <path d="M9 12l2 2 4-4" stroke="#10B981" stroke-width="2"/>
+                                </svg>
+                                <span>GREEN CORRIDOR ACTIVATED</span>
+                            </div>
+                            <div class="corridor-info">
+                                <div class="corridor-stat">
+                                    <span class="stat-label">Signals Controlled</span>
+                                    <span class="stat-value" id="signalsControlled">0/8</span>
+                                </div>
+                                <div class="corridor-stat">
+                                    <span class="stat-label">ETA Reduction</span>
+                                    <span class="stat-value">-2.5 min</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right: Intelligence -->
+            <aside class="intelligence-panel">
+                <div class="panel-header">
+                    <h2>Incident Intelligence</h2>
+                </div>
+                <div class="intel-content" id="intelContent">
+                    <div class="no-selection">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="20" stroke="#CBD5E1" stroke-width="2"/>
+                            <path d="M24 16v16M16 24h16" stroke="#CBD5E1" stroke-width="2"/>
+                        </svg>
+                        <p>Select an incident to view details</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Full-Screen Map Modal -->
+    <div id="mapModal" class="map-modal">
+        <div class="map-header">
+            <button class="btn-back" id="closeMap">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M15 10H5M5 10L10 5M5 10L10 15" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                Back to Dashboard
+            </button>
+            <h2 id="mapTitle">Incident Location</h2>
+            <div class="map-status" id="mapStatus"></div>
+        </div>
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-overlay">
+                <div class="unit-card">
+                    <h3>Unit Status</h3>
+                    <div id="unitInfo"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Strategic Insights Modal -->
+    <div id="insightsModal" class="insights-modal">
+        <div class="insights-header">
+            <h2>Strategic Insights & Analytics</h2>
+            <button class="btn-close" id="closeInsights">×</button>
+        </div>
+        <div class="insights-content">
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <h3>High-Risk Zones</h3>
+                    <div class="zone-list" id="zoneList"></div>
+                </div>
+                <div class="insight-card">
+                    <h3>Incident Trends</h3>
+                    <div class="trend-chart" id="trendChart"></div>
+                </div>
+                <div class="insight-card">
+                    <h3>Predictive Analytics</h3>
+                    <div class="predictions" id="predictions"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="dashboard.js?v=2"></script>
+</body>
+</html>

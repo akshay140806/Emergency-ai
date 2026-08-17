@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0A0A0F">
+    <title>Smart Emergency AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Phone Mockup Frame (Desktop Only) -->
+    <div class="phone-frame">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+            <!-- Status Bar -->
+            <div class="status-bar">
+                <span class="time" id="statusTime">9:41</span>
+                <div class="status-icons">
+                    <span>📶</span>
+                    <span>📡</span>
+                    <span>🔋</span>
+                </div>
+            </div>
+
+            <!-- App Container -->
+            <div class="app-container">
+                <!-- Fixed Header -->
+                <header class="app-header">
+                    <div class="header-content">
+                        <div class="logo-section">
+                            <div class="app-logo">🚨</div>
+                            <span class="app-title">Smart Emergency AI</span>
+                        </div>
+                        <button class="header-settings-btn" id="headerSettingsBtn">⚙️</button>
+                    </div>
+                </header>
+
+                <!-- Tab Content -->
+                <div class="tab-content">
+                    <!-- HOME TAB -->
+                    <div class="tab-pane active" id="homeTab">
+                        <div class="greeting-card">
+                            <div class="greeting-text">
+                                <h2 id="greetingName">Hello, User 👋</h2>
+                                <p>Stay Safe. Help is One Tap Away.</p>
+                            </div>
+                            <div class="live-clock" id="liveClock">12:00 PM</div>
+                        </div>
+
+                        <!-- SOS Button -->
+                        <div class="sos-section">
+                            <button class="sos-button" id="sosButton">
+                                <div class="pulse-ring ring-1"></div>
+                                <div class="pulse-ring ring-2"></div>
+                                <div class="pulse-ring ring-3"></div>
+                                <div class="sos-content">
+                                    <span class="sos-text">SOS</span>
+                                    <span class="sos-hint">Hold 3s</span>
+                                </div>
+                                <svg class="countdown-ring" viewBox="0 0 100 100">
+                                    <circle class="countdown-circle" cx="50" cy="50" r="45"></circle>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="quick-actions-grid">
+                            <button class="quick-card police" data-type="police">
+                                <div class="quick-icon">🚓</div>
+                                <span class="quick-label">Police</span>
+                                <div class="ripple"></div>
+                            </button>
+                            <button class="quick-card medical" data-type="medical">
+                                <div class="quick-icon">🚑</div>
+                                <span class="quick-label">Medical</span>
+                                <div class="ripple"></div>
+                            </button>
+                            <button class="quick-card fire" data-type="fire">
+                                <div class="quick-icon">🔥</div>
+                                <span class="quick-label">Fire</span>
+                                <div class="ripple"></div>
+                            </button>
+                            <button class="quick-card general" data-type="general">
+                                <div class="quick-icon">🆘</div>
+                                <span class="quick-label">General</span>
+                                <div class="ripple"></div>
+                            </button>
+                        </div>
+
+                        <!-- Describe Emergency -->
+                        <div class="emergency-input-section">
+                            <h3 class="section-title">Describe Emergency</h3>
+                            <div class="input-wrapper">
+                                <textarea 
+                                    id="emergencyInput" 
+                                    placeholder="Describe your emergency in English or Tamil..."
+                                    rows="4"
+                                ></textarea>
+                                <button class="mic-button" id="micButton">🎤</button>
+                                <button class="clear-input-btn hidden" id="clearInputBtn">✕</button>
+                            </div>
+                            <button class="analyze-button" id="analyzeButton">
+                                <span>Analyze Emergency</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- HISTORY TAB -->
+                    <div class="tab-pane" id="historyTab">
+                        <div class="tab-header">
+                            <h2>Emergency History</h2>
+                            <button class="clear-history-btn" id="clearHistoryBtn">Clear All</button>
+                        </div>
+                        <div class="history-list" id="historyList">
+                            <!-- History items will be inserted here -->
+                        </div>
+                        <div class="empty-state" id="emptyHistory">
+                            <div class="empty-icon">📋</div>
+                            <p>No emergencies reported yet 🙏</p>
+                        </div>
+                    </div>
+
+                    <!-- CONTACTS TAB -->
+                    <div class="tab-pane" id="contactsTab">
+                        <div class="tab-header">
+                            <h2>Emergency Contacts</h2>
+                        </div>
+                        
+                        <div class="contacts-section">
+                            <h3 class="section-subtitle">Official Numbers</h3>
+                            <div class="contact-card official">
+                                <div class="contact-avatar">👮</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Police</div>
+                                    <div class="contact-number">100</div>
+                                </div>
+                                <a href="tel:100" class="call-btn">📞</a>
+                            </div>
+                            <div class="contact-card official">
+                                <div class="contact-avatar">🚑</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Ambulance</div>
+                                    <div class="contact-number">108</div>
+                                </div>
+                                <a href="tel:108" class="call-btn">📞</a>
+                            </div>
+                            <div class="contact-card official">
+                                <div class="contact-avatar">🚒</div>
+                                <div class="contact-info">
+                                    <div class="contact-name">Fire Service</div>
+                                    <div class="contact-number">101</div>
+                                </div>
+                                <a href="tel:101" class="call-btn">📞</a>
+                            </div>
+                        </div>
+
+                        <div class="contacts-section">
+                            <h3 class="section-subtitle">Personal Contacts</h3>
+                            <div class="add-contact-form" id="addContactForm">
+                                <input type="text" id="contactName" placeholder="Contact Name">
+                                <input type="tel" id="contactPhone" placeholder="Phone Number">
+                                <button class="add-contact-btn" id="addContactBtn">+ Add Contact</button>
+                            </div>
+                            <div class="personal-contacts-list" id="personalContactsList">
+                                <!-- Personal contacts will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SETTINGS TAB -->
+                    <div class="tab-pane" id="settingsTab">
+                        <div class="tab-header">
+                            <h2>Settings</h2>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-subtitle">Profile</h3>
+                            <div class="profile-card">
+                                <div class="profile-avatar" id="profileAvatar">U</div>
+                                <div class="profile-inputs">
+                                    <input type="text" id="settingsName" placeholder="Your Name">
+                                    <input type="tel" id="settingsPhone" placeholder="Your Phone">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-subtitle">Preferences</h3>
+                            <div class="setting-row">
+                                <span>Language</span>
+                                <div class="pill-selector" id="languageSelector">
+                                    <button class="pill active" data-lang="both">Both</button>
+                                    <button class="pill" data-lang="english">English</button>
+                                    <button class="pill" data-lang="tamil">Tamil</button>
+                                </div>
+                            </div>
+                            <div class="setting-row">
+                                <span>Sound Alerts</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="soundToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-row">
+                                <span>Vibration</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="vibrationToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-row">
+                                <span>Auto Location</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="locationToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-subtitle">Medical Info</h3>
+                            <select id="bloodGroup" class="settings-select">
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                            </select>
+                            <textarea id="medicalConditions" placeholder="Medical conditions, allergies, medications..." rows="3"></textarea>
+                        </div>
+
+                        <div class="settings-section">
+                            <h3 class="section-subtitle">About</h3>
+                            <div class="about-info">
+                                <p>Smart Emergency AI</p>
+                                <p class="version">Version 1.0.0</p>
+                                <p class="powered">Powered by FastAPI + AI</p>
+                            </div>
+                        </div>
+
+                        <button class="save-settings-btn" id="saveSettingsBtn">💾 Save Settings</button>
+                    </div>
+                </div>
+
+                <!-- Bottom Navigation -->
+                <nav class="bottom-nav">
+                    <div class="nav-indicator"></div>
+                    <button class="nav-item active" data-tab="homeTab">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-label">Home</span>
+                    </button>
+                    <button class="nav-item" data-tab="historyTab">
+                        <span class="nav-icon">📋</span>
+                        <span class="nav-label">History</span>
+                    </button>
+                    <button class="nav-item" data-tab="contactsTab">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-label">Contacts</span>
+                    </button>
+                    <button class="nav-item" data-tab="settingsTab">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-label">Settings</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Home Indicator (iOS style) -->
+            <div class="home-indicator"></div>
+        </div>
+    </div>
+
+    <!-- Result Bottom Sheet -->
+    <div class="bottom-sheet-overlay" id="bottomSheetOverlay"></div>
+    <div class="bottom-sheet" id="bottomSheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-content">
+            <div class="result-header">
+                <div class="result-icon" id="resultIcon">🚓</div>
+                <div class="result-type" id="resultType">Police Emergency</div>
+            </div>
+            <div class="result-priority">
+                <span class="priority-pill" id="priorityPill">High</span>
+            </div>
+            <div class="confidence-meter">
+                <div class="confidence-label">Confidence</div>
+                <div class="circular-progress">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="progress-bg" cx="50" cy="50" r="40"></circle>
+                        <circle class="progress-fill" id="progressCircle" cx="50" cy="50" r="40"></circle>
+                    </svg>
+                    <div class="progress-text" id="confidenceText">0%</div>
+                </div>
+            </div>
+            <div class="result-row">
+                <span class="row-icon">📍</span>
+                <span class="row-text" id="locationText">Detecting location...</span>
+            </div>
+            <div class="result-row">
+                <span class="row-icon">⚡</span>
+                <span class="row-text" id="statusText">Analyzing emergency...</span>
+            </div>
+            <button class="dispatch-button" id="dispatchButton">
+                <span>Dispatch Help Now</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Incoming Call Overlay -->
+    <div class="incoming-call-overlay hidden" id="incomingCallOverlay">
+        <div class="call-content">
+            <div class="caller-avatar">📞</div>
+            <div class="caller-name">Emergency Caller</div>
+            <div class="caller-message" id="callerMessage">Someone needs help...</div>
+            <div class="call-buttons">
+                <button class="call-btn-decline" id="declineCallBtn">
+                    <span class="call-btn-icon">✕</span>
+                    <span>Decline</span>
+                </button>
+                <button class="call-btn-accept" id="acceptCallBtn">
+                    <span class="call-btn-icon">✓</span>
+                    <span>Accept</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Incoming Call Button -->
+    <button class="floating-call-btn" id="floatingCallBtn">
+        <span class="call-pulse"></span>
+        📞
+    </button>
+
+    <!-- Toast Notification -->
+    <div class="toast hidden" id="toast">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Analyzing emergency...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

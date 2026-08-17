@@ -1,0 +1,19 @@
+# Emergency AI - Requirements
+
+# Core ML
+scikit-learn==1.3.2
+pandas==2.1.4
+numpy==1.26.2
+
+# Voice
+SpeechRecognition==3.10.1
+gtts==2.5.0
+pygame==2.5.2
+
+# Translation & Language
+deep-translator==1.11.4
+langdetect==1.0.9
+
+# AI APIs (optional)
+openai>=1.12.0
+google-generativeai>=0.3.0

@@ -1,0 +1,748 @@
+<!-- placeholder -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Emergency Tracking</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#f1f3f6;color:#111827;min-height:100vh}
+
+/* HEADER */
+.header{
+  background:linear-gradient(145deg,#0a1628 0%,#0f2d5e 45%,#1e3a5f 100%);
+  padding:48px 20px 64px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.header::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 20%,rgba(255,255,255,0.08) 0%,transparent 55%),
+             radial-gradient(ellipse at 20% 80%,rgba(0,0,0,0.15) 0%,transparent 50%);
+}
+.header::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:32px;
+  background:#f1f3f6;
+  clip-path:ellipse(55% 100% at 50% 100%);
+}
+.header-inner{position:relative;z-index:1}
+.siren-wrap{display:flex;justify-content:center;gap:10px;margin-bottom:14px}
+.siren{
+  width:52px;height:52px;border-radius:50%;
+  background:rgba(255,255,255,0.15);
+  border:2px solid rgba(255,255,255,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+  animation:siren-pulse 1.4s ease-in-out infinite;
+}
+.siren:nth-child(2){animation-delay:0.7s}
+@keyframes siren-pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.7}}
+.header h1{
+  font-size:clamp(1.9rem,5vw,2.7rem);
+  font-weight:900;color:#fff;
+  letter-spacing:-1px;
+  text-shadow:0 2px 12px rgba(0,0,0,0.25);
+  line-height:1.1;
+}
+.header p{margin-top:10px;color:rgba(255,255,255,0.82);font-size:0.97rem;font-weight:400}
+.badge-row{display:flex;justify-content:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hbadge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.15);
+  border:1px solid rgba(255,255,255,0.28);
+  color:#fff;padding:5px 14px;border-radius:30px;
+  font-size:0.78rem;font-weight:600;
+  backdrop-filter:blur(8px);
+}
+.hbadge .dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+
+/* CONTAINER */
+.container{max-width:560px;margin:-20px auto 0;padding:0 14px 48px;position:relative;z-index:2}
+
+/* CARD */
+.card{
+  background:#fff;
+  border-radius:20px;
+  box-shadow:0 2px 12px rgba(0,0,0,0.06),0 8px 32px rgba(0,0,0,0.04);
+  padding:22px 20px;
+  margin-bottom:14px;
+  border:1px solid rgba(0,0,0,0.04);
+  animation:rise 0.45s cubic-bezier(.22,.68,0,1.2) both;
+}
+.card:nth-child(2){animation-delay:.05s}
+.card:nth-child(3){animation-delay:.1s}
+.card:nth-child(4){animation-delay:.15s}
+.card:nth-child(5){animation-delay:.2s}
+.card:nth-child(6){animation-delay:.25s}
+.card:nth-child(7){animation-delay:.3s}
+.card:nth-child(8){animation-delay:.35s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.card-title{
+  font-size:0.68rem;font-weight:700;
+  letter-spacing:1.4px;text-transform:uppercase;
+  color:#9ca3af;margin-bottom:16px;
+  display:flex;align-items:center;gap:6px;
+}
+.card-title::after{content:'';flex:1;height:1px;background:#f3f4f6}
+
+/* LANG TOGGLE */
+.lang-wrap{display:flex;justify-content:space-between;align-items:center}
+.lang-label{font-size:0.82rem;color:#6b7280;font-weight:500}
+.lang-toggle{
+  display:flex;background:#f3f4f6;border-radius:30px;padding:3px;gap:2px;
+}
+.lang-btn{
+  padding:6px 18px;border-radius:26px;border:none;
+  font-size:0.82rem;font-weight:600;cursor:pointer;
+  transition:all 0.2s;background:transparent;color:#9ca3af;
+  font-family:inherit;
+}
+.lang-btn.active{background:#fff;color:#1e3a5f;box-shadow:0 1px 6px rgba(0,0,0,0.12)}
+
+/* INCIDENT GRID */
+.incident-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.incident-item label{
+  display:block;font-size:0.68rem;color:#9ca3af;
+  font-weight:600;text-transform:uppercase;letter-spacing:0.9px;margin-bottom:4px;
+}
+.incident-item .val{font-size:0.95rem;font-weight:700;color:#111827}
+.type-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#eff6ff;color:#1e3a5f;
+  padding:3px 11px;border-radius:20px;
+  font-size:0.82rem;font-weight:700;
+  border:1px solid #bfdbfe;
+}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:38px}
+.timeline::before{
+  content:'';position:absolute;left:14px;top:12px;bottom:12px;
+  width:2px;background:linear-gradient(to bottom,#4ade80,#2563eb,#e5e7eb);
+  border-radius:2px;
+}
+.tl-item{position:relative;margin-bottom:24px;transition:all 0.4s ease}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{
+  position:absolute;left:-31px;top:1px;
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.68rem;font-weight:700;
+  border:2px solid #e5e7eb;background:#fff;
+  transition:all 0.4s ease;
+}
+.tl-item.done .tl-dot{background:#4ade80;border-color:#4ade80;color:#fff;box-shadow:0 0 0 4px rgba(74,222,128,0.15)}
+.tl-item.active .tl-dot{background:#1e3a5f;border-color:#1e3a5f;color:#fff;animation:ring 1.6s infinite}
+.tl-item.pending .tl-dot{background:#f9fafb;border-color:#e5e7eb;color:#d1d5db}
+@keyframes ring{
+  0%,100%{box-shadow:0 0 0 4px rgba(30,58,95,0.15)}
+  50%{box-shadow:0 0 0 9px rgba(30,58,95,0.05)}
+}
+.tl-label{font-size:0.9rem;font-weight:600;color:#111827;line-height:1.3}
+.tl-item.active .tl-label{color:#1e3a5f;font-weight:700}
+.tl-item.pending .tl-label{color:#d1d5db}
+.tl-time{font-size:0.72rem;color:#9ca3af;margin-top:2px}
+
+/* RESPONDER */
+.responder-header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.responder-avatar{
+  width:56px;height:56px;
+  background:linear-gradient(135deg,#0a1628,#1e3a5f);
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.7rem;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(30,58,95,0.35);
+}
+.responder-name{font-size:1.05rem;font-weight:800;color:#111827}
+.responder-vehicle{font-size:0.8rem;color:#9ca3af;margin-top:3px;font-weight:500}
+.status-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  background:#eff6ff;color:#1e3a5f;
+  padding:4px 12px;border-radius:20px;
+  font-size:0.75rem;font-weight:700;
+  margin-top:6px;border:1px solid #bfdbfe;
+}
+.status-pill .dot{width:6px;height:6px;background:#1e3a5f;border-radius:50%;animation:blink 1s infinite}
+.responder-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-box{
+  background:linear-gradient(135deg,#eff6ff,#e8f0fe);
+  border:1px solid #bfdbfe;
+  border-radius:14px;padding:16px;text-align:center;
+}
+.stat-val{
+  font-size:1.6rem;font-weight:900;color:#1e3a5f;
+  transition:all 0.4s ease;letter-spacing:-0.5px;
+}
+.stat-lbl{font-size:0.68rem;color:#9ca3af;margin-top:4px;font-weight:600;text-transform:uppercase;letter-spacing:1px}
+
+/* LOCATION */
+.location-display{
+  background:#f9fafb;border:1px solid #f3f4f6;
+  border-radius:12px;padding:14px 16px;
+  margin-bottom:12px;font-size:0.88rem;color:#6b7280;
+  min-height:50px;display:flex;align-items:center;gap:8px;
+  line-height:1.5;
+}
+.btn-location{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,#0a1628,#1e3a5f);
+  color:#fff;border:none;border-radius:14px;
+  font-size:0.95rem;font-weight:700;cursor:pointer;
+  transition:transform 0.15s,box-shadow 0.15s;
+  box-shadow:0 4px 16px rgba(30,58,95,0.35);
+  font-family:inherit;letter-spacing:0.2px;
+}
+.btn-location:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,58,95,0.4)}
+.btn-location:active{transform:translateY(0)}
+
+/* SAFETY TIPS */
+.tips-container{background:#fafafa;border-radius:14px;padding:4px 0;overflow:hidden}
+.tip-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:12px 16px;
+  border-bottom:1px solid #f3f4f6;
+  font-size:0.87rem;color:#4b5563;line-height:1.55;
+  transition:background 0.15s;
+}
+.tip-item:last-child{border-bottom:none}
+.tip-item:hover{background:#f9fafb}
+.tip-icon{font-size:1.05rem;flex-shrink:0;margin-top:1px}
+
+/* ACTIONS */
+.btn-action{
+  padding:14px;border-radius:14px;
+  font-size:0.87rem;font-weight:700;cursor:pointer;
+  border:1.5px solid;background:transparent;
+  transition:all 0.15s;font-family:inherit;
+}
+.btn-cancel{border-color:#93c5fd;color:#1e3a5f;background:#eff6ff}
+.btn-action:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+
+/* MODAL */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.45);z-index:200;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);
+}
+.modal-overlay.show{display:flex}
+.modal{
+  background:#fff;border-radius:24px;
+  padding:32px 24px;max-width:320px;width:90%;
+  text-align:center;animation:pop 0.28s cubic-bezier(.22,.68,0,1.2);
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);
+}
+@keyframes pop{from{transform:scale(0.8);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-icon{font-size:2.5rem;margin-bottom:12px}
+.modal h3{font-size:1.1rem;font-weight:800;margin-bottom:8px;color:#111827}
+.modal p{font-size:0.87rem;color:#6b7280;margin-bottom:22px;line-height:1.55}
+.modal-btns{display:flex;gap:10px}
+.modal-btns button{
+  flex:1;padding:13px;border-radius:12px;border:none;
+  font-size:0.9rem;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:transform 0.1s;
+}
+.modal-btns button:hover{transform:translateY(-1px)}
+.modal-confirm{background:linear-gradient(135deg,#0a1628,#1e3a5f);color:#fff}
+.modal-dismiss{background:#f3f4f6;color:#6b7280}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:24px 16px 32px;
+  font-size:0.8rem;color:#9ca3af;line-height:1.7;
+}
+footer strong{color:#1e3a5f}
+
+/* FLASH ANIM */
+.updating{animation:flash 0.5s ease}
+@keyframes flash{0%{transform:scale(1.18)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="siren-wrap">
+      <div class="siren">🚨</div>
+      <div class="siren">🚑</div>
+    </div>
+    <h1 id="h-title">Help is on the way</h1>
+    <p id="h-sub">Stay calm. Emergency services are responding.</p>
+    <div class="badge-row">
+      <div class="hbadge"><span class="dot"></span> Live Tracking</div>
+      <div class="hbadge">✅ Confidence: <strong id="conf-val">92%</strong> Verified</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- Language -->
+  <div class="card" style="padding:16px 20px">
+    <div class="lang-wrap">
+      <span class="lang-label">🌐 Language</span>
+      <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLang('en',this)">English</button>
+        <button class="lang-btn" onclick="setLang('ta',this)">தமிழ்</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Incident Details -->
+  <div class="card">
+    <div class="card-title">📋 Incident Details</div>
+    <div class="incident-grid">
+      <div class="incident-item">
+        <label>Incident ID</label>
+        <div class="val">#12345</div>
+      </div>
+      <div class="incident-item">
+        <label>Emergency Type</label>
+        <div><span class="type-badge">🚗 Accident</span></div>
+      </div>
+      <div class="incident-item">
+        <label>Location</label>
+        <div class="val">Anna Nagar</div>
+      </div>
+      <div class="incident-item">
+        <label>Reported At</label>
+        <div class="val">10:32 AM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="card">
+    <div class="card-title">📡 Live Status</div>
+    <div class="timeline">
+      <div class="tl-item done" id="tl-0">
+        <div class="tl-dot">✓</div>
+        <div class="tl-label">Request Received</div>
+        <div class="tl-time">10:32 AM</div>
+      </div>
+      <div class="tl-item done" id="tl-1">
+        <div class="tl-dot">✓</div>
+        <div class="tl-label">Processing</div>
+        <div class="tl-time">10:32 AM</div>
+      </div>
+      <div class="tl-item done" id="tl-2">
+        <div class="tl-dot">✓</div>
+        <div class="tl-label">Responder Assigned</div>
+        <div class="tl-time">10:33 AM</div>
+      </div>
+      <div class="tl-item active" id="tl-3">
+        <div class="tl-dot">🚑</div>
+        <div class="tl-label">En Route</div>
+        <div class="tl-time" id="tl-3-time">10:34 AM</div>
+      </div>
+      <div class="tl-item pending" id="tl-4">
+        <div class="tl-dot">📍</div>
+        <div class="tl-label">Arrived</div>
+        <div class="tl-time">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responder -->
+  <div class="card">
+    <div class="card-title" id="responder-card-title">🚑 Responder Tracking</div>
+    <div class="responder-header">
+      <div class="responder-avatar" id="responder-avatar">🚑</div>
+      <div>
+        <div class="responder-name">Rajesh Kumar</div>
+        <div class="responder-vehicle">Ambulance A12 &nbsp;·&nbsp; TN 09 AB 1234</div>
+        <div class="status-pill"><span class="dot"></span> En Route</div>
+      </div>
+    </div>
+    <div class="responder-stats">
+      <div class="stat-box">
+        <div class="stat-val" id="distance">2.3 km</div>
+        <div class="stat-lbl">📍 Distance</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="eta">6 min</div>
+        <div class="stat-lbl">⏱ ETA</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location -->
+  <div class="card">
+    <div class="card-title">📍 Your Location</div>
+    <div class="location-display" id="loc-display">
+      📍 Anna Nagar, Chennai — Detected automatically
+    </div>
+    <button class="btn-location" onclick="shareLocation()">📍 Share My Live Location</button>
+  </div>
+
+  <!-- Safety Tips -->
+  <div class="card">
+    <div class="card-title">⚠️ Safety Instructions</div>
+    <div class="tips-container">
+      <div class="tip-item"><span class="tip-icon">🚫</span> Do not move the injured person unless in immediate danger.</div>
+      <div class="tip-item"><span class="tip-icon">😮‍💨</span> Keep the airway clear — tilt head back gently if unconscious.</div>
+      <div class="tip-item"><span class="tip-icon">🧘</span> Stay calm and keep bystanders at a safe distance.</div>
+      <div class="tip-item"><span class="tip-icon">🩸</span> Apply gentle pressure to bleeding wounds with a clean cloth.</div>
+      <div class="tip-item" id="service-tip"><span class="tip-icon">📵</span> Keep the area clear for the ambulance to reach you.</div>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="card">
+    <div class="card-title">⚙️ Actions</div>
+    <button class="btn-action btn-cancel" style="width:100%" onclick="showModal('cancel')">❌ Cancel Request</button>
+  </div>
+
+</div>
+
+<footer>
+  Stay safe. <strong>Help is on the way.</strong><br>
+  Emergency Intelligence Fusion System &nbsp;·&nbsp; © 2025
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-icon" id="modal-icon">⚠️</div>
+    <h3 id="modal-title">Confirm Action</h3>
+    <p id="modal-body">Are you sure you want to proceed?</p>
+    <div class="modal-btns">
+      <button class="modal-confirm" onclick="confirmModal()">Yes, Confirm</button>
+      <button class="modal-dismiss" onclick="closeModal()">Go Back</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const GATEWAY_API = 'http://localhost:5000';
+const LOCAL_API   = 'http://127.0.0.1:8000';
+
+// Read incident ID from URL query param if present
+const urlParams = new URLSearchParams(window.location.search);
+const incidentId = urlParams.get('id') || urlParams.get('incident_id') || uuidv4();
+
+// ── LOAD INCIDENT FROM GATEWAY ──
+async function loadIncident() {
+  try {
+    // Try gateway first (new system)
+    let res = await fetch(`${GATEWAY_API}/api/admin/incident/${incidentId}`, {
+      headers: { 'Content-Type': 'application/json' }
+    });
+    
+    if (!res.ok && incidentId.includes('-')) {
+      // Fallback to local API if available
+      res = await fetch(`${LOCAL_API}/incidents/${incidentId}`);
+    }
+    
+    if (!res.ok) {
+      console.warn('Incident not found, using demo data');
+      displayDemoIncident();
+      return;
+    }
+    
+    const data = await res.json();
+    const inc = data.incident || data;
+    
+    displayIncident(inc);
+    setupWebSocketListener(inc.incident_id || incidentId);
+  } catch(e) { 
+    console.warn('Could not load incident:', e);
+    displayDemoIncident();
+  }
+}
+
+function displayIncident(inc) {
+  applyResponderProfile(inc.incident_type, inc.assigned_responders || []);
+
+  // Display incident details including location
+  document.querySelector('.incident-grid').innerHTML = `
+    <div class="incident-item"><label>Incident ID</label><div class="val">#${inc.incident_id || inc.id}</div></div>
+    <div class="incident-item"><label>Emergency Type</label><div><span class="type-badge">${getIncidentIcon(inc.incident_type)} ${inc.incident_type || inc.category}</span></div></div>
+    <div class="incident-item"><label>Location</label><div class="val" style="color:#d97706;font-weight:700">📍 ${inc.location || 'Detecting...'}</div></div>
+    <div class="incident-item"><label>Reported At</label><div class="val">${formatTime(inc.timestamp)}</div></div>
+  `;
+  
+  // Update location display box with full address
+  const locDisplay = document.getElementById('loc-display');
+  if (locDisplay) {
+    locDisplay.innerHTML = `✅ <strong>Location Confirmed</strong><br>📍 ${inc.location || 'Location data pending'}<br><span style="font-size:0.78rem;color:#9ca3af;margin-top:4px;display:block">Reporter: ${inc.reporter_name || 'Anonymous'}</span>`;
+  }
+  
+  // Display reporter info
+  const reporterInfo = `
+    <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:12px;margin-top:12px">
+      <div style="font-size:0.78rem;color:#666;margin-bottom:6px">Reporter Information</div>
+      <div style="font-size:0.9rem;font-weight:600">${inc.reporter_name || 'Anonymous'}</div>
+      <div style="font-size:0.85rem;color:#666">📱 ${inc.reporter_phone || 'Not provided'}</div>
+    </div>
+  `;
+  
+  const card = document.querySelector('.card');
+  if (card) {
+    card.insertAdjacentHTML('afterend', reporterInfo);
+  }
+  
+  // Store incident data for later use
+  window.currentIncident = inc;
+}
+
+function displayDemoIncident() {
+  applyResponderProfile('ACCIDENT', []);
+
+  document.querySelector('.incident-grid').innerHTML = `
+    <div class="incident-item"><label>Incident ID</label><div class="val">#DEMO-001</div></div>
+    <div class="incident-item"><label>Emergency Type</label><div><span class="type-badge">🚗 Accident</span></div></div>
+    <div class="incident-item"><label>Location</label><div class="val" style="color:#d97706;font-weight:700">📍 Anna Nagar, Chennai</div></div>
+    <div class="incident-item"><label>Reported At</label><div class="val">10:32 AM</div></div>
+  `;
+}
+
+// Setup WebSocket listener for live updates
+function setupWebSocketListener(incId) {
+  try {
+    const socket = io(GATEWAY_API, {
+      path: '/socket.io/',
+      transports: ['websocket', 'polling'],
+      upgrade: false,
+      namespace: '/user'
+    });
+    
+    socket.on('connect', () => {
+      console.log('Connected to live incident updates');
+    });
+    
+    socket.on('incident_update', (data) => {
+      if (data.incident && (data.incident.incident_id === incId)) {
+        console.log('Live incident update:', data.incident);
+        displayIncident(data.incident);
+        loadResponder();
+      }
+    });
+    
+    socket.on('disconnect', () => {
+      console.log('Disconnected from live updates');
+    });
+  } catch (error) {
+    console.warn('WebSocket not available:', error);
+  }
+}
+
+function getIncidentIcon(type) {
+  const icons = {
+    'accident': '🚗', 'medical': '🏥', 'fire': '🔥', 
+    'police': '🚔', 'distress': '🚨', 'fire_incident': '🔥'
+  };
+  return icons[type?.toLowerCase()] || '🚨';
+}
+
+function getResponderProfile(type) {
+  const t = (type || '').toUpperCase();
+
+  if (['POLICE', 'CRIME', 'DISTRESS'].includes(t)) {
+    return {
+      icon: '🚔',
+      title: 'Police Response Tracking',
+      defaultName: 'Police Response Unit',
+      defaultVehicle: 'Patrol Unit P21 · TN 09 CP 4521',
+      tip: 'Move to a safe place and keep your phone reachable for police contact.'
+    };
+  }
+
+  if (t === 'FIRE') {
+    return {
+      icon: '🔥',
+      title: 'Fire Response Tracking',
+      defaultName: 'Fire & Rescue Team',
+      defaultVehicle: 'Fire Tender F07 · TN 09 FR 7701',
+      tip: 'Evacuate nearby area and keep pathways clear for the fire unit.'
+    };
+  }
+
+  return {
+    icon: '🚑',
+    title: 'Medical Response Tracking',
+    defaultName: 'Emergency Medical Team',
+    defaultVehicle: 'Ambulance A12 · TN 09 AB 1234',
+    tip: 'Keep the area clear for the ambulance to reach you.'
+  };
+}
+
+function applyResponderProfile(type, assignedResponders) {
+  const profile = getResponderProfile(type);
+  const assigned = Array.isArray(assignedResponders) ? assignedResponders : [];
+  const assignedName = assigned.length > 0 ? assigned[0] : profile.defaultName;
+
+  const cardTitle = document.getElementById('responder-card-title');
+  const avatar = document.getElementById('responder-avatar');
+  const name = document.querySelector('.responder-name');
+  const vehicle = document.querySelector('.responder-vehicle');
+  const serviceTip = document.getElementById('service-tip');
+
+  if (cardTitle) cardTitle.textContent = `${profile.icon} ${profile.title}`;
+  if (avatar) avatar.textContent = profile.icon;
+  if (name) name.textContent = assignedName;
+  if (vehicle) vehicle.textContent = profile.defaultVehicle;
+  if (serviceTip) serviceTip.innerHTML = `<span class="tip-icon">📵</span> ${profile.tip}`;
+}
+
+function uuidv4() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
+    let r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
+    return v.toString(16);
+  });
+}
+
+function formatTime(ts) {
+  if (!ts) return '—';
+  return new Date(ts).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+}
+
+// ── LOAD RESPONDER FROM BACKEND ──
+async function loadResponder() {
+  try {
+    const res = await fetch(`${API}/incidents/${incidentId}/responder`);
+    if (!res.ok) return;
+    const r = await res.json();
+    document.querySelector('.responder-name').textContent    = r.name;
+    document.querySelector('.responder-vehicle').textContent = `${r.vehicle} · ${r.plate}`;
+    updateDistanceUI(r.distance_km, r.eta_min, r.status);
+  } catch(e) { console.warn('Responder load failed'); }
+}
+
+// ── TICK RESPONDER (calls backend) ──
+async function tickResponder() {
+  try {
+    const res  = await fetch(`${API}/incidents/${incidentId}/responder/tick`, {method:'POST'});
+    if (!res.ok) return;
+    const data = await res.json();
+    updateDistanceUI(data.distance_km, data.eta_min, data.status);
+    if (data.status === 'arrived') markArrived();
+  } catch(e) {
+    // fallback: local simulation if backend is down
+    localTick();
+  }
+}
+
+// ── LOCAL FALLBACK SIMULATION ──
+let _dist = 2.3, _arrived = false;
+function localTick() {
+  if (_arrived) return;
+  _dist = Math.max(0, parseFloat((_dist - (Math.random()*0.2+0.06)).toFixed(1)));
+  const eta = Math.max(0, Math.round(_dist / 0.38));
+  updateDistanceUI(_dist, eta, _dist <= 0.1 ? 'arrived' : 'en_route');
+  if (_dist <= 0.1) { _arrived = true; markArrived(); }
+}
+
+function updateDistanceUI(dist, eta, status) {
+  const dEl = document.getElementById('distance');
+  const eEl = document.getElementById('eta');
+  dEl.classList.remove('updating');
+  void dEl.offsetWidth;
+  dEl.classList.add('updating');
+  dEl.textContent = status === 'arrived' ? '0 km' : (dist > 0 ? dist + ' km' : '< 0.1 km');
+  eEl.textContent = status === 'arrived' ? 'Arrived' : (eta > 0 ? eta + ' min' : '< 1 min');
+}
+
+function markArrived() {
+  const t3 = document.getElementById('tl-3');
+  const t4 = document.getElementById('tl-4');
+  t3.classList.replace('active','done');
+  t3.querySelector('.tl-dot').textContent = '✓';
+  t4.classList.replace('pending','active');
+  t4.querySelector('.tl-dot').textContent = '📍';
+  t4.querySelector('.tl-time').textContent = new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  document.getElementById('eta').textContent      = 'Arrived';
+  document.getElementById('distance').textContent = '0 km';
+  document.querySelector('.status-pill').innerHTML = '<span style="width:6px;height:6px;background:#4ade80;border-radius:50%;display:inline-block"></span> Arrived';
+}
+
+// ── GEOLOCATION ──
+function shareLocation() {
+  const d = document.getElementById('loc-display');
+  d.textContent = '⏳ Fetching your location...';
+  if (!navigator.geolocation) { d.textContent = '❌ Geolocation not supported.'; return; }
+  navigator.geolocation.getCurrentPosition(
+    async p => {
+      const lat = p.coords.latitude.toFixed(5);
+      const lon = p.coords.longitude.toFixed(5);
+      d.innerHTML = `⏳ <strong>Getting address...</strong><br>📍 Lat: ${lat} &nbsp;|&nbsp; Lon: ${lon}`;
+      let addr = null;
+      try {
+        const geo  = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+        const gdata = await geo.json();
+        addr = gdata.display_name || null;
+      } catch {}
+
+      d.innerHTML = `
+        ✅ <strong>Location Shared</strong><br>
+        ${addr ? `🏠 ${addr}<br>` : ''}
+        <span style="font-size:0.78rem;color:#9ca3af;margin-top:4px;display:block">📍 ${lat}, ${lon}</span>`;
+
+      // Send to backend
+      try {
+        await fetch(`${API}/incidents/location/share`, {
+          method: 'POST',
+          headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({ incident_id: incidentId, latitude: parseFloat(lat), longitude: parseFloat(lon), address: addr })
+        });
+      } catch {}
+    },
+    () => { d.textContent = '❌ Location access denied. Please enable permissions.'; }
+  );
+}
+
+// ── CALL ──
+function callNumber(n) { window.location.href = 'tel:' + n; }
+
+// ── MODAL ──
+let currentAction = '';
+const modalCfg = {
+  cancel: { icon:'❌', title:'Cancel Request', body:'Are you sure you want to cancel this emergency request? This cannot be undone.' }
+};
+function showModal(a) {
+  currentAction = a;
+  const c = modalCfg[a];
+  document.getElementById('modal-icon').textContent  = c.icon;
+  document.getElementById('modal-title').textContent = c.title;
+  document.getElementById('modal-body').textContent  = c.body;
+  document.getElementById('modal').classList.add('show');
+}
+function closeModal() { document.getElementById('modal').classList.remove('show'); }
+async function confirmModal() {
+  closeModal();
+  const endpoint = currentAction === 'cancel' ? 'cancel' : 'duplicate';
+  try {
+    await fetch(`${API}/incidents/${incidentId}/${endpoint}`, {method:'POST'});
+  } catch {}
+  setTimeout(() => alert(currentAction === 'cancel' ? '✅ Request cancelled.' : '✅ Duplicate reported. Thank you.'), 150);
+}
+document.getElementById('modal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
+
+// ── LANGUAGE ──
+function setLang(lang, btn) {
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (lang === 'ta') {
+    document.getElementById('h-title').textContent = 'உதவி வருகிறது';
+    document.getElementById('h-sub').textContent   = 'அமைதியாக இருங்கள். அவசர சேவைகள் பதிலளிக்கின்றன.';
+  } else {
+    document.getElementById('h-title').textContent = 'Help is on the way';
+    document.getElementById('h-sub').textContent   = 'Stay calm. Emergency services are responding.';
+  }
+}
+
+// ── INIT ──
+loadIncident();
+loadResponder();
+setInterval(tickResponder, 4000);
+</script>
+</body>
+</html>

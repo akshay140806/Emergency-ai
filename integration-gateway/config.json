@@ -1,0 +1,42 @@
+{
+  "gateway": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": false
+  },
+  "ml_backend": {
+    "url": "http://localhost:5001",
+    "timeout": 30
+  },
+  "components": {
+    "user_dashboard": {
+      "name": "alerto web",
+      "url": "http://localhost:3000",
+      "websocket_namespace": "/user"
+    },
+    "admin_dashboard": {
+      "name": "prism",
+      "url": "http://localhost:3001",
+      "websocket_namespace": "/admin"
+    },
+    "mobile_app": {
+      "name": "presmatic 2K26",
+      "url": "http://localhost:3002",
+      "websocket_namespace": "/mobile"
+    }
+  },
+  "authentication": {
+    "enabled": true,
+    "jwt_secret": "your-secret-key-here",
+    "token_expiry": 3600
+  },
+  "database": {
+    "type": "mongodb",
+    "url": "mongodb://localhost:27017/emergency_response",
+    "fallback": "in-memory"
+  },
+  "real_time": {
+    "enabled": true,
+    "broadcast_delay_ms": 100
+  }
+}

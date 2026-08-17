@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-04-10T15:50:27.613062",
+  "total_incidents": 3,
+  "incidents": [
+    {
+      "incident_id": "20260410155026",
+      "timestamp": "2026-04-10 15:50:21",
+      "incident_type": "MEDICAL",
+      "location": "Anna Nagar",
+      "affected_count": 2,
+      "severity_score": 80,
+      "priority": "CRITICAL",
+      "keywords": [
+        "injured",
+        "accident",
+        "crash",
+        "bleeding"
+      ],
+      "source_count": 3,
+      "sources": [
+        "text",
+        "voice",
+        "voice"
+      ]
+    },
+    {
+      "incident_id": "20260410155026",
+      "timestamp": "2026-04-10 15:50:23",
+      "incident_type": "FIRE",
+      "location": "T Nagar",
+      "affected_count": 0,
+      "severity_score": 80,
+      "priority": "CRITICAL",
+      "keywords": [
+        "fire",
+        "smoke",
+        "burning"
+      ],
+      "source_count": 2,
+      "sources": [
+        "text",
+        "voice"
+      ]
+    },
+    {
+      "incident_id": "20260410155026",
+      "timestamp": "2026-04-10 15:50:25",
+      "incident_type": "POLICE",
+      "location": "Velachery",
+      "affected_count": 0,
+      "severity_score": 55,
+      "priority": "MEDIUM",
+      "keywords": [
+        "robbery"
+      ],
+      "source_count": 1,
+      "sources": [
+        "text"
+      ]
+    }
+  ]
+}

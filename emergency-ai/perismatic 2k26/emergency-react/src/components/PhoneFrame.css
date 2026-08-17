@@ -1,0 +1,70 @@
+.frame-outer {
+  width: 100vw; height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #0ea5e9 100%);
+}
+
+.frame-device {
+  position: relative;
+  width: 393px; height: 852px;
+  background: var(--bg);
+  border-radius: 54px;
+  box-shadow:
+    0 0 0 1px #cbd5e1,
+    0 0 0 3px #f1f5f9,
+    0 0 0 5px #cbd5e1,
+    0 40px 100px rgba(0,0,0,0.35),
+    inset 0 0 0 1px rgba(255,255,255,0.8);
+}
+
+.frame-side-btn { position: absolute; background: #cbd5e1; border-radius: 3px; }
+.frame-side-btn.left { left: -4px; width: 4px; }
+.frame-side-btn.left.top { top: 120px; height: 36px; }
+.frame-side-btn.left.mid { top: 170px; height: 64px; }
+.frame-side-btn.left.bot { top: 248px; height: 64px; }
+.frame-side-btn.right { right: -4px; top: 160px; width: 4px; height: 80px; }
+
+.frame-screen {
+  position: absolute;
+  top: 6px; left: 6px; right: 6px; bottom: 6px;
+  border-radius: 48px;
+  overflow: hidden;
+  background: var(--bg);
+  display: flex; flex-direction: column;
+}
+
+.frame-statusbar {
+  height: 50px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+  background: var(--surface);
+  flex-shrink: 0;
+  position: relative;
+}
+.frame-statusbar::after {
+  content: '';
+  position: absolute; top: 12px; left: 50%;
+  transform: translateX(-50%);
+  width: 120px; height: 34px;
+  background: #0F172A; border-radius: 20px;
+}
+
+.frame-time { font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+.frame-status-icons { display: flex; align-items: center; gap: 6px; }
+.frame-content { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+.frame-home-bar {
+  height: 34px; display: flex; align-items: center; justify-content: center;
+  background: var(--surface); flex-shrink: 0;
+}
+.frame-home-bar::after {
+  content: ''; width: 134px; height: 5px;
+  background: rgba(15,23,42,0.2); border-radius: 3px;
+}
+
+@media (max-width: 480px) {
+  .frame-outer { background: var(--bg); padding: 0; }
+  .frame-device { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+  .frame-side-btn { display: none; }
+  .frame-screen { top: 0; left: 0; right: 0; bottom: 0; border-radius: 0; }
+}
